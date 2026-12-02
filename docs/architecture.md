@@ -3,24 +3,23 @@
 ## Flow
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart TD
-    T["Pre-game AI tiering<br/>client / prospect /<br/>connector"] --> S["Seed verdicts table<br/>seeded_at, no<br/>reviewed_at"]
-    S --> L["Operator: send link<br/>Postmark email,<br/>6-digit code"]
-    L -->|preview| SB[(Sandbox snapshot<br/>sandbox_contacts)]
-    L -->|client| Q
-    SB --> Q["GET /api/queue<br/>client resolved from<br/>code<br/>14-day sliding<br/>expiry"]
-    Q --> P1["Page 1: 10 best<br/>digest candidates<br/>untimed"]
-    P1 --> PN["Pages of 100,<br/>headshots first<br/>~4:00 clock from a<br/>shared budget"]
-    PN --> V["POST /api/verdict<br/>relationship type +<br/>one suggestion"]
-    V --> W{Wrong LinkedIn?}
-    W -->|yes| C["Serper.dev search on<br/>last email<br/>RapidAPI<br/>Professional Network<br/>Data<br/>up to 3 same-name<br/>candidates"]
-    C --> SW["POST /api/swap<br/>fresh card in place,<br/>no carried verdict"]
-    PN -->|Next| A["POST /api/apply-page<br/>LIGHT: direct<br/>answers only"]
-    PN -->|Submit| F["Background finalize<br/>under a per-client<br/>lock"]
-    F --> F1["Wrong LinkedIn, no<br/>replacement -> do<br/>not contact, Tier E"]
-    F --> F2[Connector sub-type<br/>Claude Haiku, once]
-    F --> F3["Global gapless rank<br/>A -> B -> C<br/>Important first in<br/>each tier"]
-    F1 & F2 & F3 --> DB[(contacts)]
+    T["AI pre-fills<br/>each answer"] --> L["Email a code<br/>(Postmark)"]
+    L -->|"preview"| SB[("Practice<br/>copy")]
+    L -->|"client"| Q
+    SB --> Q["Load only<br/>this client"]
+    Q --> P["Top 10, then<br/>100 a page,<br/>4-min clock"]
+    P --> V["Save type<br/>and one<br/>choice"]
+    V --> W{"Wrong<br/>LinkedIn?"}
+    W -->|"yes"| C["Find up to 3<br/>(Serper +<br/>RapidAPI)"]
+    C --> SW["Swap in the<br/>right person"]
+    P -->|"Next"| A["Quick save,<br/>answers only"]
+    P -->|"Submit"| F["Finish in<br/>background"]
+    F --> F1["No fix:<br/>do not<br/>contact"]
+    F --> F2["Label each<br/>connector<br/>(Claude)"]
+    F --> F3["Rank all,<br/>A then B<br/>then C"]
+    F1 & F2 & F3 --> DB[("Save the<br/>contacts")]
     A --> DB
 ```
 

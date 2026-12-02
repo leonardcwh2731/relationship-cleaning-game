@@ -28,33 +28,34 @@ the wrong answers stay in the roster that drives every digest.
 ## How it works
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-    T[Pre-game AI tiering] --> S[Seed answers<br/>verdicts table]
-    S --> L["Postmark email<br/>6-digit code, 14-day<br/>sliding expiry"]
-    L --> P["Flask list page<br/>test page of 10,<br/>then 100 per page<br/>~4:00 paced clock"]
-    P -->|tap| V["Answer saved<br/>relationship type +<br/>one suggestion"]
-    V -->|Wrong LinkedIn| C["Serper.dev search on<br/>last email<br/>RapidAPI<br/>Professional Network<br/>Data<br/>swap in place"]
-    P -->|Next| A[Light save<br/>direct answers only]
-    P -->|Submit| F["Background, under a<br/>lock:<br/>wrong match -> do<br/>not contact<br/>Claude Haiku<br/>sub-type<br/>global rank A -> B<br/>-> C"]
-    A & F --> DB[("Contacts<br/>SQLite here,<br/>Supabase Postgres in<br/>production")]
-    L -. preview .-> SB[(Sandbox copy<br/>never applied)]
+    T["AI pre-fills<br/>each answer"] --> L["Email a code<br/>(Postmark)"]
+    L --> P["Founder<br/>reviews each<br/>page"]
+    P -->|"tap"| V["Save the<br/>answer"]
+    V -->|"wrong<br/>profile"| C["Find right<br/>one (Serper,<br/>RapidAPI)"]
+    P -->|"Next"| A["Quick save<br/>of the page"]
+    P -->|"Submit"| F["Finish: tag<br/>(Claude),<br/>rank all"]
+    A & F --> DB[("Save the<br/>contacts")]
+    L -.->|"preview"| SB[("Practice<br/>copy, never<br/>applied")]
 ```
 
-1. **Seed.** Every contact gets a pre-filled answer from the AI's tiering. The table records
-   `seeded_at` separately from `reviewed_at`, so a confirmed answer and an AI guess never blur.
-2. **Link.** The operator sends a Postmark email with a 6-digit code. The code maps to the
-   client, an expiry and a preview flag; every call pushes the 14-day expiry forward, and every
-   route works only on the contacts of the client the code belongs to.
-3. **Review.** Page 1 holds the 10 best digest candidates: past clients not suggested in the last
+1. **AI pre-fills each answer.** Every contact starts with the AI's guess. The system records
+   when an answer was guessed separately from when the founder confirmed it, so the two never blur.
+2. **Email a code.** The operator sends a Postmark email with a 6-digit code. The
+   code belongs to one client, has an expiry and may be marked as a preview. Each use pushes the
+   14-day expiry forward, and the code only ever opens that client's contacts. A preview opens a
+   practice copy that is never applied.
+3. **Founder reviews each page.** Page 1 holds the 10 best digest candidates: past clients not suggested in the last
    183 days, ranked by job change, reactivation quality, billing or project history, then
    headshot. Later pages hold 100 each. The answers map to tiers: client A, prospect B,
    connector C, do not contact E. Important keeps the tier and ranks the contact first in it.
-4. **Fix matches.** Wrong LinkedIn searches Google through Serper.dev on the last-contacted
+4. **Find the right one.** Wrong LinkedIn searches Google through Serper.dev on the last-contacted
    email, drops the current profile and anyone without the same first or last name, and enriches
    up to three candidates through RapidAPI. A swap carries the email and inbox history to the
    right person and asks the founder to judge them fresh.
-5. **Apply.** Next writes the page's direct answers with no LLM and no ranking. Submit runs once
-   in the background: unresolved wrong matches become do not contact, Claude Haiku labels each
+5. **Quick save, then finish (tag and rank all).** Next saves the page's direct answers with no AI and no ranking.
+   Submit runs once in the background: unresolved wrong matches become do not contact, Claude Haiku labels each
    connector (peer, vendor, partner, freelancer and so on), and every A/B/C contact gets one
    gapless rank. Unreachable emails stay in Tier D with their would-be tier kept.
 
