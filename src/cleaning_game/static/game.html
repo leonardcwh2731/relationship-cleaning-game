@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact review</title>
+  <link rel="stylesheet" href="/static/game.css">
+</head>
+<body>
+  <div id="clock" class="clock" hidden>
+    <span id="clock-label"></span><span id="clock-time"></span>
+    <button id="clock-pause" type="button" aria-label="Pause">Pause</button>
+  </div>
+  <main>
+    <div id="preview-banner" class="banner" hidden>Preview: nothing you do here changes real data.</div>
+    <header>
+      <h1>Your contacts</h1>
+      <p class="sub">Every answer is already filled in. Fix only what is wrong, then press Next.</p>
+      <p id="page-label" class="page-label"></p>
+    </header>
+    <ul id="rows" class="rows"></ul>
+    <nav class="pager">
+      <button id="prev" type="button">Previous</button>
+      <button id="next" type="button" class="primary">Next</button>
+    </nav>
+    <p id="msg" class="msg"></p>
+  </main>
+  <script src="/static/game.js"></script>
+</body>
+</html>
