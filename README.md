@@ -1,6 +1,6 @@
 # Relationship Cleaning Game: a founder corrects thousands of AI-tiered contacts at four minutes a page
 
-> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
+> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/veraops).
 >
 > **Status: an experiment that did not work.** We used it with one client and stopped after that client: the founder spent too long cleaning their list, so we replaced the game with the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent). What we learned is in [Results in production](#results-in-production).
 
