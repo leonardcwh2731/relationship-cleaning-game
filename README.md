@@ -28,7 +28,7 @@ the wrong answers stay in the roster that drives every digest.
 ## How it works
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     T["AI pre-fills<br/>each answer"] --> L["Email a code<br/>(Postmark)"]
     L --> P["Founder<br/>reviews each<br/>page"]

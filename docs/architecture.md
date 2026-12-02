@@ -3,7 +3,7 @@
 ## Flow
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart TD
     T["AI pre-fills<br/>each answer"] --> L["Email a code<br/>(Postmark)"]
     L -->|"preview"| SB[("Practice<br/>copy")]
