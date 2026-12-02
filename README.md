@@ -30,13 +30,13 @@ the wrong answers stay in the roster that drives every digest.
 ```mermaid
 flowchart LR
     T[Pre-game AI tiering] --> S[Seed answers<br/>verdicts table]
-    S --> L[Postmark email<br/>6-digit code, 14-day sliding expiry]
-    L --> P[Flask list page<br/>test page of 10, then 100 per page<br/>~4:00 paced clock]
-    P -->|tap| V[Answer saved<br/>relationship type + one suggestion]
-    V -->|Wrong LinkedIn| C[Serper.dev search on last email<br/>RapidAPI Professional Network Data<br/>swap in place]
+    S --> L["Postmark email<br/>6-digit code, 14-day<br/>sliding expiry"]
+    L --> P["Flask list page<br/>test page of 10,<br/>then 100 per page<br/>~4:00 paced clock"]
+    P -->|tap| V["Answer saved<br/>relationship type +<br/>one suggestion"]
+    V -->|Wrong LinkedIn| C["Serper.dev search on<br/>last email<br/>RapidAPI<br/>Professional Network<br/>Data<br/>swap in place"]
     P -->|Next| A[Light save<br/>direct answers only]
-    P -->|Submit| F[Background, under a lock:<br/>wrong match -> do not contact<br/>Claude Haiku sub-type<br/>global rank A -> B -> C]
-    A & F --> DB[(Contacts<br/>SQLite here, Supabase Postgres in production)]
+    P -->|Submit| F["Background, under a<br/>lock:<br/>wrong match -> do<br/>not contact<br/>Claude Haiku<br/>sub-type<br/>global rank A -> B<br/>-> C"]
+    A & F --> DB[("Contacts<br/>SQLite here,<br/>Supabase Postgres in<br/>production")]
     L -. preview .-> SB[(Sandbox copy<br/>never applied)]
 ```
 
