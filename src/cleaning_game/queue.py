@@ -41,7 +41,9 @@ def page1_picks(
 ) -> List[str]:
     """Pick the PKs for the untimed 10-contact test page: the best digest candidates.
 
-    Hard rule: relationship type is ``client`` and not suggested in ~183 days. Ranked by job
+    Hard rule (the first production version): relationship type is ``client`` and not
+    suggested in ~183 days. Production later required a headshot and two years since the last
+    contact. Ranked by job
     change, reactivation quality high -> low, billing/project evidence, has a headshot.
     If fewer than ``want`` qualify, backfill from other Tier-A contacts under the same
     cooldown rule. Do-not-contact rows never appear. ``verdicts`` (the seeded pre-fill)

@@ -12,7 +12,7 @@ PAGE_SECONDS = 240         # production value: ~4:00 target per timed page
 TOKEN_TTL_DAYS = 14        # production value: sliding link expiry
 SLIDE_MIN_GAIN_SECONDS = 3600  # production value: only write a new expiry when it gains > 1h
 CODE_DIGITS = 6            # production value: numeric one-time code length
-RESUGGEST_COOLDOWN_DAYS = 183  # production value: "not suggested in ~6 months"
+RESUGGEST_COOLDOWN_DAYS = 183  # first production rule; later 2 years since last contact
 MAX_CANDIDATES = 3         # production value: wrong-LinkedIn candidates shown inline
 
 RELATIONSHIP_TYPES = ("client", "prospect", "connector")

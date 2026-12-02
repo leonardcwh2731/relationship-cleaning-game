@@ -9,8 +9,8 @@
 After onboarding, an AI has tiered 2,000 to 3,000 contacts from an agency founder's inbox. It is
 mostly right, but only the founder knows who was really a client, a prospect or just a connector,
 who they never want to contact again, and which LinkedIn matches are the wrong person. Asking a
-busy founder to review thousands of rows in a spreadsheet fails: they stop after about fifty, and
-the wrong answers stay in the roster that drives every digest.
+busy founder to review thousands of rows in a spreadsheet fails: they stop long before the end,
+and the wrong answers stay in the roster that drives every digest.
 
 ## What this does
 
@@ -46,18 +46,23 @@ flowchart LR
    code belongs to one client, has an expiry and may be marked as a preview. Each use pushes the
    14-day expiry forward, and the code only ever opens that client's contacts. A preview opens a
    practice copy that is never applied.
-3. **Founder reviews each page.** Page 1 holds the 10 best digest candidates: past clients not suggested in the last
-   183 days, ranked by job change, reactivation quality, billing or project history, then
-   headshot. Later pages hold 100 each. The answers map to tiers: client A, prospect B,
+3. **Founder reviews each page.** Page 1 holds the 10 best digest candidates. In production
+   these were past clients with a headshot and no contact in the last two years, ranked by job
+   change, reactivation quality, then billing or project history, with any contacts the
+   operator pinned placed first. This repo implements the first version of that rule: not
+   suggested in the last 183 days, with a headshot as the last tie-breaker. Later pages hold
+   100 each. The answers map to tiers: client A, prospect B,
    connector C, do not contact E. Important keeps the tier and ranks the contact first in it.
 4. **Find the right one.** Wrong LinkedIn searches Google through Serper.dev on the last-contacted
-   email, drops the current profile and anyone without the same first or last name, and enriches
-   up to three candidates through RapidAPI. A swap carries the email and inbox history to the
+   email (production also searched the name), drops the current profile, enriches candidates
+   through RapidAPI and shows up to three. Production kept only people with the same last name,
+   exact first-and-last matches first; this repo keeps anyone sharing a first or last name. A swap carries the email and inbox history to the
    right person and asks the founder to judge them fresh.
 5. **Quick save, then finish (tag and rank all).** Next saves the page's direct answers with no AI and no ranking.
    Submit runs once in the background: unresolved wrong matches become do not contact, Claude Haiku labels each
    connector (peer, vendor, partner, freelancer and so on), and every A/B/C contact gets one
-   gapless rank. Unreachable emails stay in Tier D with their would-be tier kept.
+   gapless rank. (Production also scored relationship quality with Claude Haiku at this step;
+   this repo leaves that out.) Unreachable emails stay in Tier D with their would-be tier kept.
 
 More detail: [docs/architecture.md](docs/architecture.md).
 
@@ -159,5 +164,4 @@ Regenerate the fixtures with `python scripts/make_sample_data.py` and run the te
 Python 3.9+, Flask, vanilla JavaScript, SQLite here and Supabase Postgres in production.
 Serper.dev and RapidAPI Professional Network Data for wrong-LinkedIn candidates and the swap
 enrichment, Postmark for the link email, Claude Haiku for connector sub-types. Mock adapters are
-the default for the demo and tests. pytest, ruff, Faker for synthetic data, Playwright for the
-screenshot.
+the default for the demo and tests. pytest, ruff, Faker for synthetic data.

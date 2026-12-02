@@ -42,7 +42,9 @@ flowchart TD
   email overlays Tier D and keeps the would-be tier in `intended_tier`.
 - **Page 1** (`queue.page1_picks`): relationship type client and not suggested in the last 183
   days. Ranked by job change, reactivation quality high to low, billing or project evidence,
-  then headshot. Backfilled from Tier A.
+  then headshot. Backfilled from Tier A. This is the first version of the production rule;
+  production later required a headshot and two years since the last contact, and put any
+  operator-pinned contacts first.
 - **Prev line** (`queue.past_role_at_date`): the past role whose company matches the
   last-contacted email's domain; otherwise nothing if the last contact was in the current role;
   otherwise the role whose dates contain the last contact; otherwise the most recent role that
