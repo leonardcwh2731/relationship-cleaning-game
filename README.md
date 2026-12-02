@@ -23,8 +23,6 @@ the wrong answers stay in the roster that drives every digest.
 - **Saves lightly on every page and does the heavy work once** on Submit: sub-types, wrong-match
   resolution and one gapless rank across Tier A, B and C.
 
-![A review page with the clock and an open wrong-LinkedIn panel (synthetic data)](docs/img/review-page.png)
-
 ## How it works
 
 ```mermaid
