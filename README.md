@@ -2,7 +2,7 @@
 
 > Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
 >
-> **Status: an experiment that did not work.** Founders spent too long cleaning their list, so we replaced the game with the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent). What we learned is in [Results in production](#results-in-production).
+> **Status: an experiment that did not work.** We used it with one client and stopped after that client: the founder spent too long cleaning their list, so we replaced the game with the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent). What we learned is in [Results in production](#results-in-production).
 
 ## The problem
 
@@ -70,9 +70,9 @@ More detail: [docs/architecture.md](docs/architecture.md).
 
 **This was one of two experiments that did not work** (the other is [warm intro discovery](https://github.com/leonardcwh2731/warm-intro-discovery)).
 
-The game was used with client onboarding in June 2026, on rosters of 2,000 to 3,000 contacts per client, at 100 contacts per page and about four minutes per page. Pre-filled answers, a per-page clock and instant paging made the review as light as we could make it. It still did not work:
+The game was used with one client in June 2026, on a roster of 2,000 to 3,000 contacts, at 100 contacts per page and about four minutes per page. Pre-filled answers, a per-page clock and instant paging made the review as light as we could make it. It still did not work, and we stopped after that client:
 
-- **Founders took too long to finish.** Even at four minutes a page, a roster of 2,000 to 3,000 contacts is hours of review, and founders came back to it slowly or not at all.
+- **The founder took too long to finish.** Even at four minutes a page, a roster of 2,000 to 3,000 contacts is hours of review, and the founder came back to it slowly.
 - **It added work to their plate.** The whole point of the service is to take relationship work off a busy founder. A game that asks them to clean their own data, however quick each page is, does the opposite.
 - **The first digest waited on the founder.** Until the list was cleaned, the system could not be sure who to suggest, so the cleaning step slowed down the value the client was paying for.
 
@@ -155,7 +155,7 @@ Regenerate the fixtures with `python scripts/make_sample_data.py` and run the te
 
 ## What I'd do next
 
-- Use the stored time per page to set the clock per client, instead of one four-minute target.
+- Use the stored time per page to set the clock for each founder, instead of one four-minute target.
 - Sort later pages by how unsure the AI was, so the rows most likely to be wrong come first.
 - Count how often each pre-filled answer is changed, and feed that back into the tiering rules.
 

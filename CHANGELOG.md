@@ -1,6 +1,7 @@
 # Changelog
 
-Dated notes on what changed and why, from running the review with client onboarding.
+Dated notes on what changed and why, from running the review with one client during onboarding.
+We stopped after that client.
 
 ## 2026-06-18
 - Added the 10-contact test page: the best digest candidates first, untimed, so the operator can
@@ -17,8 +18,8 @@ Dated notes on what changed and why, from running the review with client onboard
 - Pages grew from 50 to 100 contacts.
 
 ## 2026-06-16
-- Moved from one card at a time to a list of 50 per page, built for rosters of 2,000 to 3,000
-  contacts per client.
+- Moved from one card at a time to a list of 50 per page, built for a roster of 2,000 to 3,000
+  contacts.
 - The relationship type is now pre-highlighted from the pre-game tiering. The founder keeps it or
   fixes it.
 - Split saving in two: a light save on every Next and the heavy work once on Submit.
