@@ -1,6 +1,8 @@
 # Relationship Cleaning Game: a founder corrects thousands of AI-tiered contacts at four minutes a page
 
 > Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
+>
+> **Status: an experiment that did not work.** Founders spent too long cleaning their list, so we replaced the game with the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent). What we learned is in [Results in production](#results-in-production).
 
 ## The problem
 
@@ -61,12 +63,15 @@ More detail: [docs/architecture.md](docs/architecture.md).
 
 ## Results in production
 
-The game was used with client onboarding in June 2026, on rosters of 2,000 to 3,000 contacts per
-client, at 100 contacts per page and about four minutes per page. Its job was to put a human
-check between the AI's first tiering and the first digest. What it showed is the point of this
-repo: pre-filled answers turn a review into a scan, a per-page pace keeps people going where a
-total would make them stop, and saving lightly on every page keeps paging instant on a large
-roster. No other production figures are published here.
+**This was one of two experiments that did not work** (the other is [warm intro discovery](https://github.com/leonardcwh2731/warm-intro-discovery)).
+
+The game was used with client onboarding in June 2026, on rosters of 2,000 to 3,000 contacts per client, at 100 contacts per page and about four minutes per page. Pre-filled answers, a per-page clock and instant paging made the review as light as we could make it. It still did not work:
+
+- **Founders took too long to finish.** Even at four minutes a page, a roster of 2,000 to 3,000 contacts is hours of review, and founders came back to it slowly or not at all.
+- **It added work to their plate.** The whole point of the service is to take relationship work off a busy founder. A game that asks them to clean their own data, however quick each page is, does the opposite.
+- **The first digest waited on the founder.** Until the list was cleaned, the system could not be sure who to suggest, so the cleaning step slowed down the value the client was paying for.
+
+So we removed the human step. The [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent) now does the job automatically: it scores every contact on fit, relationship history, network and fresh signals, pushes suppliers and cold contacts down, and learns from who the founder actually reaches out to. The founder's real behaviour does the cleaning, without asking them to do anything extra.
 
 ## Run it in 2 minutes
 
