@@ -1,0 +1,4 @@
+title = "relationship-cleaning-game gitleaks config"
+
+[extend]
+useDefault = true

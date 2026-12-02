@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relationship-cleaning-game"
+version = "0.1.0"
+description = "A paced, pre-filled review game that lets a busy founder correct an AI-tiered contact roster of thousands in minutes per page."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Leonard Chin" }]
+dependencies = ["flask>=2.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4", "faker>=20"]
+anthropic = ["anthropic>=0.30"]
+
+[tool.setuptools.package-data]
+cleaning_game = ["static/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
